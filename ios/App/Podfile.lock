@@ -90,7 +90,7 @@ PODS:
   - nanopb/encode (2.30910.0)
   - OpenSSL-Universal (3.6.2000)
   - PromisesObjC (2.4.1)
-  - ProofmeIdSdk (1.8.0-rc0):
+  - ProofmeIdSdk (1.8.0-rc1):
     - Capacitor
     - GoogleMLKit/BarcodeScanning
     - GoogleMLKit/FaceDetection
@@ -208,7 +208,7 @@ SPEC CHECKSUMS:
   nanopb: 438bc412db1928dac798aa6fd75726007be04262
   OpenSSL-Universal: ecee7b138fa75a74ecf00d7ffd248fb584739b9e
   PromisesObjC: 752c3227f599e3467650e47ea36f433eeb10c273
-  ProofmeIdSdk: 968d22efa0a8947dd5f05938662f93d7b27c5461
+  ProofmeIdSdk: b629d771e71f8b5eaa424e1212e5463a61d395f9
   QKMRZParser: 6b419b6f07d6bff6b50429b97de10846dc902c29
   SwiftJWT: 88c412708f58c169d431d344c87bc79a87c830ae
   SwiftyRSA: 8c6dd1ea7db1b8dc4fb517a202f88bb1354bc2c6
