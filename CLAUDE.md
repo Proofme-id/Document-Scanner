@@ -59,3 +59,15 @@ in this app's page/service.
 
 Reader logic belongs in `sdk`, not here. When changing scanning behaviour, check whether the
 fix should live in the SDK so the other mobile apps benefit too.
+
+## SDK 1.8.0-rc0 / OpenSSL 3 / iOS 15 (2026-12-09)
+
+`@proofme-id/sdk` 1.7.1-rc7 → **1.8.0-rc0**: the SDK's iOS reader is built against **OpenSSL 3**
+(1.1.1 is end-of-life) and its podspec requires `OpenSSL-Universal ~> 3.3` and iOS 15, so the
+app's minimum went **13 → 15** (Xcode project + Podfile, incl. the post_install pod target);
+Podfile.lock now resolves OpenSSL-Universal 3.6.2 and BlueRSA 1.0.203 (the fixed release —
+1.0.200 broke the SDK license check on Xcode 26 builds). After changing the SDK version, run
+`pod update OpenSSL-Universal ProofmeIdSdk` (a plain `cap sync` fails on the old lock).
+Verified: builds, installs and launches on an iPhone, SDK license accepted (all scopes). NFC
+reading of a real passport / ID card still to be tested.
+
