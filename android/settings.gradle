@@ -2,10 +2,8 @@ include ':app'
 include ':capacitor-cordova-android-plugins'
 project(':capacitor-cordova-android-plugins').projectDir = new File('./capacitor-cordova-android-plugins/')
 
-include ':sdk'
-project(':sdk').projectDir = new File('../node_modules/@proofme-id/sdk/web/reader/android/sdk')
-
+// JPEG2000 decoder AAR used by the Proofme SDK's Android plugin (modules/reader/android-src)
 include ':jp2'
-project(':jp2').projectDir = new File('../node_modules/@proofme-id/sdk/web/reader/android/jp2')
+project(':jp2').projectDir = new File('../node_modules/@proofme-id/sdk/modules/reader/android-src/jp2')
 
 apply from: 'capacitor.settings.gradle'

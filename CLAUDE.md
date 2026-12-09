@@ -60,9 +60,9 @@ in this app's page/service.
 Reader logic belongs in `sdk`, not here. When changing scanning behaviour, check whether the
 fix should live in the SDK so the other mobile apps benefit too.
 
-## SDK 1.8.0-rc1 / OpenSSL 3 / iOS 15 (2026-12-09)
+## SDK 1.9.0-rc0 / OpenSSL 3 / iOS 15 (2026-12-09)
 
-`@proofme-id/sdk` 1.7.1-rc7 → **1.8.0-rc1**: the SDK's iOS reader is built against **OpenSSL 3**
+`@proofme-id/sdk` 1.7.1-rc7 → **1.9.0-rc0**: the SDK's iOS reader is built against **OpenSSL 3**
 (1.1.1 is end-of-life) and its podspec requires `OpenSSL-Universal ~> 3.3` and iOS 15, so the
 app's minimum went **13 → 15** (Xcode project + Podfile, incl. the post_install pod target);
 Podfile.lock now resolves OpenSSL-Universal 3.6.2 and BlueRSA 1.0.203 (the fixed release —
@@ -77,3 +77,6 @@ reading of a real passport / ID card still to be tested.
 pass SOD/hash results to the app. Renamed to **"Succesvol uitgelezen"** / "Nog niet uitgelezen".
 Passive authentication (CSCA → DSC → SOD → DG hashes) is done by the Issueservice.
 
+**SDK as source (1.9.0-rc0, 2026-12-09):** the SDK's native plugins are compiled from source
+(iOS pod module `ProofmeReader`, Android module `node_modules/@proofme-id/sdk/modules/reader/android-src`);
+`android/settings.gradle` includes only `:jp2` from `.../modules/reader/android-src/jp2` (no `:sdk`).
