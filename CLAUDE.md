@@ -71,3 +71,9 @@ Podfile.lock now resolves OpenSSL-Universal 3.6.2 and BlueRSA 1.0.203 (the fixed
 Verified: builds, installs and launches on an iPhone, SDK license accepted (all scopes). NFC
 reading of a real passport / ID card still to be tested.
 
+**"Verified" label (2026-12-09):** the photo badge read "Verified" as soon as the chip was read
+(`SdkProvider.verified`), but nothing checks authenticity here — the SDK loads no CSCA master list
+(iOS `PassportReader()` without `masterListURL`, Android an empty `MRTDTrustStore`) and doesn't
+pass SOD/hash results to the app. Renamed to **"Succesvol uitgelezen"** / "Nog niet uitgelezen".
+Passive authentication (CSCA → DSC → SOD → DG hashes) is done by the Issueservice.
+

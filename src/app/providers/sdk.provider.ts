@@ -29,6 +29,11 @@ export class SdkProvider {
     utils = new Utils();
     readerHelper = new ReaderHelper();
     images: IImage[] = [];
+    /**
+     * The chip was read successfully (NFC). NOT an authenticity check: the SDK doesn't verify the
+     * CSCA/DSC chain, the SOD signature or the data group hashes - that happens in the
+     * Issueservice (ICAO trust store) when the Proofme.ID-App issues a passport credential.
+     */
     verified: boolean;
     credentials: IDocumentCredentials;
     settingsDataGroups: EDataGroup[] = [];
